@@ -1,0 +1,71 @@
+{
+  "name": "nexus-optimizer",
+  "productName": "Nexus Optimizer",
+  "version": "2.3.2",
+  "description": "Nexus Optimizer",
+  "author": "Nexus",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.nexus.optimizer",
+    "productName": "Nexus Optimizer",
+    "copyright": "Nexus",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "tweaks.js",
+      "diag.js",
+      "index.html",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nexus Optimizer",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "uninstallDisplayName": "Nexus Optimizer",
+      "language": "1046",
+      "artifactName": "Nexus Optimizer Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Nexus Optimizer Portable.exe"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+NEXUS OPTIMIZER - projeto Electron
+
+COMO GERAR O INSTALADOR (no Windows 10/11 64 bits, com internet)
+1. Instale o Node.js LTS: https://nodejs.org
+2. Extraia esta pasta e de dois cliques em build.bat
+3. Aguarde (ele pede permissao de Administrador). Os arquivos prontos aparecem na pasta SAIDA:
+   - Nexus Optimizer Setup.exe     (instalador)
+   - Nexus Optimizer Portable.exe  (um unico .exe, roda de qualquer lugar, ja com o icone)
+   NAO use nada de dentro de dist\win-unpacked: aquele .exe depende da pasta inteira.
+4. Distribua apenas esses arquivos. Ele instala em qualquer Windows 10/11 de 64 bits,
+   cria atalho na area de trabalho e no menu Iniciar e tem desinstalador
+   (Configuracoes > Aplicativos).
+
+PARA TESTAR SEM INSTALAR: abra um terminal nesta pasta e rode  npm install  e depois  npm start
+
+PROBLEMAS COMUNS
+- Icone antigo/generico no Windows: o Explorer guarda cache de icones. O build.bat ja limpa; se
+  persistir, reinicie o Explorer (Gerenciador de Tarefas > Windows Explorer > Reiniciar).
+- O Windows SmartScreen pode avisar "editor desconhecido": o instalador nao tem
+  assinatura digital (certificado pago). Clique em "Mais informacoes" > "Executar assim mesmo".
+
+O QUE ESTA INCLUIDO
+- index.html: a sua interface, sem alteracoes, com fontes, imagens e animacoes embutidas.
+- main.js / preload.js: janela sem borda, arrastar pela interface, minimizar e fechar,
+  links do site e do Discord abrem no navegador.
+- build/icon.ico: icone feito com a sua logo.
+
+ATUALIZACAO AUTOMATICA
+O app confere a cada minuto se existe uma versao nova em:
+  https://hardxtweaks.lovable.app/app/index.html
+(altere o endereco em main.js, constante UPDATE_URL).
+Para atualizar todo mundo: publique ali o novo index.html e AUMENTE o numero na linha
+  <meta name="hardx-build" content="2026112901">
+Quem estiver com o app aberto ve "Atualizacao nova!" no topo e a tela recarrega sozinha.
+Se o site nao tiver esse arquivo, o app simplesmente continua com a versao instalada.
+As keys (liberar ou remover) tambem entram por essa atualizacao.
+
+IMPORTANTE - O QUE O APP FAZ DE VERDADE
+- Todos os ajustes sao reais (tweaks.js): detectam o estado atual, verificam compatibilidade (Windows 10/11 e
+  hardware), guardam o valor ORIGINAL antes de mudar (backup.json, nunca sobrescrito ao reaplicar), aplicam,
+  leem de volta para confirmar e desfazem ao desligar. Se o Windows nao aceitar, o ajuste e desfeito.
+- Inicio > Ferramentas: Criar ponto de restauracao, Ver estado, RESTAURAR TODAS AS ALTERACOES e Ver registro.
+  Cada alteracao e gravada em nexus.log (pasta de dados do app).
+- O app pede permissao de Administrador ao abrir. O renderer nao executa comandos: so ids de uma lista fixa.
+- Diagnostico real: hardware, drivers, GPU por fabricante, memoria, processos, programas dispensaveis.
+- Aba DESEMPENHO: mede CPU, GPU e RAM de verdade. FPS, 1% Low e frametime exigem o PresentMon.exe (Intel,
+  codigo aberto), que NAO vem no app: use o botao "Abrir pasta" na aba e coloque o arquivo la.
+- Pasta de testes: teste\ (node teste\test.js e node teste\test2.js) valida a logica com um Windows simulado.
+- Mudancas em tweaks.js/diag.js/main.js exigem gerar e instalar o instalador de novo.

@@ -1,0 +1,1 @@
+node_modules/echo dist/echo build/echo release/echo out/echo SAIDA/echo .envecho .env.*echo !.env.exampleecho *.logecho *.pemecho *.keyecho *.p12echo *.pfx
